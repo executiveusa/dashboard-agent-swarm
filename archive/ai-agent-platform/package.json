@@ -13,12 +13,12 @@
     "deploy": "pnpm --filter apps/edge run deploy"
   },
   "devDependencies": {
-    "@types/node": "26.6.2",
-    "eslint": "10.11.0",
-    "eslint-config-prettier": "10.1.8",
-    "prettier": "3.9.8",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "prettier": "3.10.1",
     "typescript": "7.0.2",
-    "vitest": "5.0.1",
-    "typescript-eslint": "8.70.0"
+    "vitest": "5.1.2",
+    "typescript-eslint": "8.74.0"
   }
 }
