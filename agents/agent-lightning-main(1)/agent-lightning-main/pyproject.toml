@@ -15,11 +15,11 @@ dependencies = [
   "uvicorn",
   "fastapi",
   "aiohttp",
-  "opentelemetry-api>=1.44.0",
-  "opentelemetry-sdk>=1.44.0",
-  "opentelemetry-exporter-otlp>=1.44.0",
-  "litellm[proxy]>=1.101.0",
-  "pydantic>=2.13.5",
+  "opentelemetry-api>=1.46.1",
+  "opentelemetry-sdk>=1.46.1",
+  "opentelemetry-exporter-otlp>=1.46.1",
+  "litellm[proxy]>=1.113.3",
+  "pydantic>=2.14.4",
   "openai",
   "rich",
   "portpicker",
@@ -34,8 +34,8 @@ apo = [
 # It's not recommended to use agentlightning[verl] to install VERL and its dependencies.
 # though it's listed here for completeness.
 verl = [
-  "verl>=0.9.0",
-  "vllm>=0.29.0", # Due to interface change of ExternalZeroMQDistributedExecutor
+  "verl>=0.10.0",
+  "vllm>=0.35.0", # Due to interface change of ExternalZeroMQDistributedExecutor
 ]
 
 # Store-related dependencies.
@@ -78,7 +78,7 @@ core-legacy = [
 ]
 core-stable = [
   "agentops>=0.4.21",
-  "openai>=3.16.2",
+  "openai>=3.68.0",
 ]
 
 # For PyTorch.
@@ -96,26 +96,26 @@ torch-cu128 = [
 torch-stable = [
   {include-group = "core-stable"},
   # This can work for both CPU and GPU.
-  "torch>=2.14.0",
-  "torchvision>=0.29.0",
-  "transformers>=5.17.0",
+  "torch>=2.15.0",
+  "torchvision>=0.29.2",
+  "transformers>=5.27.1",
   # vLLM 0.11.1 requires PyTorch 2.9.0, which is incompatible with flash-attn
   # https://github.com/Dao-AILab/flash-attention/issues/1967
   # Similar issues with vLLM 0.11.2
-  "vllm!=0.11.1,!=0.11.2,>=0.29.0",
+  "vllm!=0.11.1,!=0.11.2,>=0.35.0",
   # LiteLLM can then be upgraded with new vLLM
-  "litellm[proxy]>=1.101.0",
+  "litellm[proxy]>=1.113.3",
 ]
 torch-legacy = [
   {include-group = "core-legacy"},
   # This can work for both CPU and GPU.
-  "torch==2.14.0",
-  "torchvision==0.29.0",
-  "transformers==5.17.0",
-  "tokenizers>=0.23.2,<0.24",
-  "flash-attn==2.8.3.post1",
-  "vllm==0.29.0",
-  "litellm[proxy]==1.101.0",
+  "torch==2.15.0",
+  "torchvision==0.29.2",
+  "transformers==5.27.1",
+  "tokenizers>=0.23.3,<0.24",
+  "flash-attn==2.8.3.post2",
+  "vllm==0.35.0",
+  "litellm[proxy]==1.113.3",
 ]
 
 # Flash-attention must build with CUDA toolkit.
@@ -123,16 +123,16 @@ torch-legacy = [
 torch-gpu-stable = [
   {include-group = "torch-stable"},
   {include-group = "torch-cu128"},
-  "flash-attn>=2.8.3.post1",
-  "tensordict>=0.14.2",
-  "verl>=0.9.0",
+  "flash-attn>=2.8.3.post2",
+  "tensordict>=0.15.7",
+  "verl>=0.10.0",
 ]
 # Use this instead of --group torch-legacy --group torch-gpu
 torch-gpu-legacy = [
   {include-group = "torch-legacy"},
   {include-group = "torch-cu128"},
-  "flash-attn==2.8.3.post1",
-  "verl==0.9.0",
+  "flash-attn==2.8.3.post2",
+  "verl==0.10.0",
 ]
 
 # For the TRL/Unsloth example.
@@ -140,8 +140,8 @@ trl = [
   # Only work with PyTorch 2.8.0+.
   {include-group = "torch-stable"},
   # https://github.com/unslothai/unsloth/issues/3451
-  "unsloth!=2025.10.2,!=2025.10.3,!=2025.10.4,!=2025.10.5,!=2025.10.6,!=2025.10.7,!=2025.10.8,>=2026.9.7",
-  "unsloth_zoo!=2025.10.2,!=2025.10.3,!=2025.10.4,!=2025.10.5,!=2025.10.6,!=2025.10.7,!=2025.10.8,>=2026.9.6",
+  "unsloth!=2025.10.2,!=2025.10.3,!=2025.10.4,!=2025.10.5,!=2025.10.6,!=2025.10.7,!=2025.10.8,>=2026.12.8",
+  "unsloth_zoo!=2025.10.2,!=2025.10.3,!=2025.10.4,!=2025.10.5,!=2025.10.6,!=2025.10.7,!=2025.10.8,>=2026.12.6",
   "bitsandbytes",
   "peft",
   "datasets",
@@ -154,7 +154,7 @@ trl = [
 # For Tinker integration.
 tinker = [
   {include-group = "torch-stable"},
-  "tinker>=0.2.2",
+  "tinker>=0.43.0",
   "tinker_cookbook",
   "wandb",
 ]
@@ -163,7 +163,7 @@ tinker = [
 autogen = [
   "autogen-agentchat",
   "autogen-ext[openai]",
-  "mcp>=2.2.0",
+  "mcp>=2.3.0",
   # UV is required now by default.
   # No need to include UV here.
   # "uv",
@@ -192,7 +192,7 @@ sql = [
 ]
 crewai = [
   # https://github.com/crewAIInc/crewAI/issues/3959
-  "crewai[tools]==1.15.22",
+  "crewai[tools]==1.15.52",
 ]
 
 # Summarize into large installable groups.
